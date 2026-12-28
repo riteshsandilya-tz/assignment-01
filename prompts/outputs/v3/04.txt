@@ -1,0 +1,53 @@
+1,013 tokens
+
+## Title
+Disable Save button while contact save request is in flight
+
+## Summary
+Prevents duplicate contact creation caused by double-clicks by disabling the Save button during an active request.
+
+## Changes
+- Disabled the Save button when a save request is initiated.
+- Kept the Save button disabled until the in-flight request resolves (either succeeds or fails).
+
+## Why
+Previously, the Save button remained active while a request was in flight, allowing a user's double-click to trigger duplicate requests and create two contacts.
+
+## Testing
+- **Expected behavior:** The Save button is disabled immediately upon initiating a save request and re-enabled once the request succeeds or fails.
+- Test results were not provided.
+
+## Suggested Verification
+- **Double-click prevention:** Rapidly double-click the Save button (under normal and throttled network conditions) and verify the button disables on the first click, only one request is dispatched, and only one contact is created.
+- **Success path:** Confirm that after the request succeeds, the button state and subsequent UI flow (e.g., closing, resetting, or remaining usable) behave as expected.
+- **Failure path:** Simulate an API or network failure (e.g., 4xx/5xx response or offline state) and verify the Save button is re-enabled so the user can retry.
+- **Alternative submission & edge cases:** Verify pressing `Enter` in form fields while a request is in flight does not bypass the guard and send duplicate requests.
+- **Regression check:** Verify normal single-click saving and any existing disabled conditions (such as empty or invalid required fields) still behave as expected.
+
+## Potential Risks
+- **Stuck disabled state:** If the request terminates unexpectedly or throws an unhandled error before reaching the success/failure handler, the Save button could remain permanently disabled until the view is reloaded.
+- **Incomplete duplicate protection:** Disabling only the button UI may not prevent duplicate submissions if the underlying form can still be submitted via keyboard shortcuts (e.g., `Enter`) while a request is in flight.
+- **Conflicting disabled conditions:** Re-enabling the button after request completion could unintentionally override other disable conditions (such as form validation rules) if those states are not evaluated together.
+
+V2 vs V3 Comparison
+Evaluation criteria	V2	V3
+Technical accuracy	PASS	PASS
+Single API request verification	Missing	Included
+Network throttling	Missing	Included
+API and network failures	Basic	Detailed
+Keyboard submission	Missing	Included
+Form validation regression	Missing	Included
+Stuck disabled state risk	Missing	Included
+Timeout and cancellation	Not explicit	Still not explicit
+Unsupported assurance	Present	Still present
+
+Evaluation Observations
+- Testing Coverage: Verifies that rapid double-clicks trigger only one API request and create only one contact.
+- Edge Case Identification: Identifies alternative form submission through the Enter key.
+- Failure Handling: Includes API errors, network failures, and retry behavior.
+- Regression Coverage: Covers existing form validation and button-disabled conditions.
+- Risk Identification: Identifies stuck button states, incomplete duplicate protection, and conflicting validation conditions.
+- Testing Accuracy: Clearly distinguishes expected behavior from executed test results.
+- Unsupported Assurance: The summary still claims that duplicate contact creation is prevented without verification evidence.
+- Missing Scenarios: Request timeout, cancellation, and backend-level duplicate protection limitations are not explicitly addressed.
+- Repetition: The Summary and Changes sections still contain overlapping information.

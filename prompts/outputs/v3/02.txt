@@ -1,0 +1,56 @@
+1,102 tokens
+
+## Title
+feat(upload): raise per-file upload limit from 5 MB to 20 MB
+
+## Summary
+Increases the maximum per-file upload size from 5 MB to 20 MB in both the ASP.NET Core API and the Angular upload form while retaining existing file type restrictions.
+
+## Changes
+- Raised the per-file size limit from 5 MB to 20 MB in the ASP.NET Core API.
+- Raised the per-file size limit from 5 MB to 20 MB in the Angular upload form.
+- Maintained existing allowed file type validations without modification.
+
+## Why
+Enables the team to attach larger PDF files that exceed the previous 5 MB limit.
+
+## Testing
+Test results were not provided.
+
+## Suggested Verification
+- **Positive & Boundary Scenarios:**
+  - Upload a valid PDF between 5 MB and 20 MB (e.g., 10 MB) and verify it succeeds end-to-end.
+  - Upload a valid file at the exact 20 MB boundary to verify the upper limit is handled as intended.
+- **Negative Scenarios:**
+  - Attempt to upload a file larger than 20 MB (e.g., 20.1 MB) in the Angular form and confirm client-side validation blocks it with the expected error feedback.
+  - Send a request with a file exceeding 20 MB directly to the ASP.NET Core API (bypassing the UI) and confirm the server rejects it properly.
+- **Regression Checks:**
+  - Verify that existing permitted file types (both PDFs and any other supported types) under 5 MB still upload normally.
+  - Verify that disallowed file types continue to be rejected by both the UI and the API.
+
+## Potential Risks
+- **Upstream/Host Request Limits:** Reverse proxies, load balancers, or web server configurations (e.g., IIS, Nginx, or Kestrel defaults) might still enforce a lower request body limit, causing 5–20 MB uploads to fail in deployed environments even if application-level limits are raised.
+- **Client/Server Limit Discrepancy:** Differences between decimal (MB, $1000^2$ bytes) and binary (MiB, $1024^2$ bytes) size calculations between Angular and ASP.NET Core could cause files near 20 MB to pass client validation but fail on the server.
+- **Resource & Timeout Impact:** Supporting larger payloads may increase server memory pressure, storage consumption, and upload duration, potentially leading to request timeouts for users on slower connections.
+
+
+V2 vs V3 Comparison
+Evaluation criteria	V2	V3
+Technical accuracy	PASS	PASS
+Exactly 20 MB boundary test	Missing	Included
+Direct API validation	Missing	Included
+Frontend-backend consistency risk	Missing	Included
+Infrastructure-level risks	Missing	Included
+Resource and timeout risks	Missing	Included
+Regression testing	Basic	Improved
+Conciseness	Good	Needs improvement
+Evaluation Observations
+- Boundary Testing: Includes explicit verification of the exact 20 MB upload limit.
+- Backend Validation: Covers oversized file uploads directly through the API, bypassing frontend validation.
+- Infrastructure Risks: Identifies potential request size restrictions imposed by reverse proxies, load balancers, and web servers.
+- Consistency Risks: Identifies potential discrepancies between decimal and binary file size calculations.
+- Performance Risks: Considers memory pressure, storage consumption, and request timeouts.
+- Regression Coverage: Includes existing supported and unsupported file types.
+- Grounding: Potential risks are presented as possibilities rather than confirmed issues.
+- Remaining Issue: Summary and Changes still contain repetitive information.
+- Verbosity: The output is comprehensive but could be more concise.

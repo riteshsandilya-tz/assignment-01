@@ -1,0 +1,28 @@
+## Title
+feat(upload): raise per-file upload limit from 5 MB to 20 MB
+
+## Summary
+Raises the per-file upload size limit from 5 MB to 20 MB across both the ASP.NET Core API and the Angular upload form while keeping existing file type restrictions unchanged.
+
+## Changes
+- Increased the per-file upload limit from 5 MB to 20 MB in the ASP.NET Core API.
+- Increased the per-file upload limit from 5 MB to 20 MB in the Angular upload form.
+- Retained the existing allowed file types.
+
+## Why
+The team needs to attach larger PDFs.
+
+## Testing
+Not provided. Test results were not included in the change notes.
+
+## Suggested Verification
+- Attempt to upload a PDF between 5 MB and 20 MB through the Angular upload form and verify the ASP.NET Core API accepts it.
+- Attempt to upload a file larger than 20 MB to confirm the updated limit is enforced on both the Angular upload form and the ASP.NET Core API.
+- Verify that existing file type restrictions still behave as expected.
+
+
+Evaluation Observations 
+- Repetition: The same information is repeated in the Summary and Changes sections.
+- Boundary Testing: An explicit test case for a file of exactly 20 MB is missing.
+- Potential Risks: The risk of inconsistent upload limits between the frontend and backend is not mentioned.
+- Testing Coverage: Verification of backend validation by bypassing frontend validation and sending an oversized file directly to the API is missing.

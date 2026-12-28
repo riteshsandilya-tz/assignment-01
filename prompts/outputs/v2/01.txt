@@ -1,0 +1,23 @@
+## Title
+fix(contacts): trim leading and trailing spaces in email search field
+
+STATUS:PASS
+
+## Summary
+Trims leading and trailing whitespace from the email search field before performing a contact lookup.
+
+## Changes
+- Trim leading and trailing spaces in the email search field prior to looking up a contact.
+
+## Why
+Pasted email addresses containing leading or trailing spaces previously caused contact lookups to return no match.
+
+## Testing
+Test results were not provided.
+
+## Suggested Verification
+- Search for a contact using an email address pasted with leading and/or trailing spaces and verify that the matching contact is returned.
+- Verify that searching with an email address without extra spaces continues to return the expected contact.
+
+
+potential risks :not mentioned

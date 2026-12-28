@@ -1,0 +1,59 @@
+1,014 tokens
+
+## Title
+fix(contacts): trim spaces in email search field before contact lookup
+
+## Summary
+Ensures the contacts email search removes leading and trailing spaces from the query before looking up a contact.
+
+## Changes
+- Trim leading and trailing spaces from the email search field value prior to performing the contact lookup. *(Exact file paths and code-level details were not provided.)*
+
+## Why
+Email addresses pasted with leading or trailing spaces previously failed to match existing contacts.
+
+## Testing
+- **Expected Behavior:** Looking up a valid contact email with leading and/or trailing spaces returns the matching contact.
+- **Executed Tests:** Test results were not provided.
+
+## Suggested Verification
+- **Positive scenarios:**
+  - Search with an existing contact's email containing leading spaces, trailing spaces, and both (typing and pasting).
+  - Search with a standard email address without surrounding spaces to verify normal lookup behavior.
+- **Boundary & edge cases:**
+  - Enter only spaces into the email search field and confirm it is handled appropriately (e.g., treated as empty rather than returning all contacts or throwing an error).
+  - Test an email with spaces inside the address (e.g., `user @example.com`) to confirm internal characters are not altered.
+  - Test pasted values containing tabs or non-breaking spaces if external copy-paste sources are common.
+- **Negative & regression checks:**
+  - Search with an unknown email address surrounded by spaces and confirm no match is returned.
+  - Verify other contact search and filtering behaviors outside this scope continue to work as expected.
+
+## Potential Risks
+- **Whitespace-only input handling:** If an input containing only spaces trims down to an empty string without proper empty-input handling, the lookup could trigger an unintended query or error.
+- **Inconsistent search behavior:** Because the change is scoped to the email search field, other contact search fields or lookup paths may still fail on pasted whitespace.
+- **Non-standard whitespace:** Depending on the trimming implementation, pasted characters like non-breaking spaces or tabs may still cause lookup misses.
+- **UI vs. query mismatch:** If the value is trimmed only at lookup time rather than in the input state, the text shown in the field may differ slightly from the queried string.
+
+
+
+V2 vs V3 Comparison
+Evaluation criteria	V2	V3
+Technical accuracy	Pass	Pass
+Internal character preservation	Missing	Included
+Whitespace-only input	Missing	Included
+Non-standard whitespace	Missing	Included
+Negative scenarios	Missing	Included
+Regression testing	Limited	Included
+Potential risks	Missing	Included
+Testing status	Clear	More explicit
+Conciseness	Good	Needs improvement
+
+Evaluation Observations
+- Edge Case Coverage: Correctly identifies the need to preserve internal email characters.
+- Boundary Conditions: Includes whitespace-only inputs and non-standard whitespace characters.
+- Negative Testing: Covers unknown email addresses with surrounding spaces.
+- Regression Testing: Suggests verifying existing contact search and filtering behavior.
+- Risk Identification: Identifies relevant potential risks without presenting them as confirmed defects.
+- Testing Accuracy: Clearly distinguishes expected behavior from executed tests.
+- Remaining Issue: The Summary and Changes sections still contain repetitive information.
+- Verbosity: The output is more comprehensive but could be unnecessarily detailed for a small bug fix.

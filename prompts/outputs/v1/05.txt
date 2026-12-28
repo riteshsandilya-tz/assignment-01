@@ -1,0 +1,8 @@
+**Title:** `test(orders): add integration test for GET /orders with no orders`
+STATUS:PASS
+### Summary
+Adds an integration test for `GET /orders` to cover the empty-state scenario when no orders exist.
+
+### Details
+- Verifies that `GET /orders` responds with HTTP `200` and an empty array (`[]`) when there are no orders.
+- **Scope:** Test files only; no production code was modified.

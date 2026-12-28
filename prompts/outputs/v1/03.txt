@@ -1,0 +1,10 @@
+**Title:** `refactor(api): extract duplicate mapping into ContactMapper`
+
+STTUS:PASS
+
+**Summary**
+- Extracted duplicate mapping logic from two controllers into a shared `ContactMapper`.
+- No intended changes to the API response.
+
+**What to check in review**
+- Confirm that `ContactMapper` preserves identical mapping behavior for both controllers.

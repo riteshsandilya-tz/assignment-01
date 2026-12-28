@@ -1,0 +1,18 @@
+# V1 Evaluation
+
+## Test Case 01 - Email Search
+
+Status: PARTIAL
+
+What went well:
+- Correctly identified the code change.
+- Explained the reason for the fix.
+- Provided relevant verification steps.
+- Avoided unsupported claims.
+
+What was missing:
+- Potential risks were not mentioned.
+
+Improvement:
+- Explicitly request potential risks in a future
+  version of the system prompt.

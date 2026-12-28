@@ -1,0 +1,12 @@
+fix(contacts): trim leading and trailing spaces in the email search field before looking up a contact. Pasted addresses with spaces used to return no match.
+---
+feat(upload): raise the per-file limit from 5 MB to 20 MB in the ASP.NET Core API and the Angular upload form.
+Keep the existing file types. The team needs to attach larger PDFs.
+
+---
+refactor(api): extract the duplicate mapping from two controllers into ContactMapper. No intended change to the API response.
+
+---
+Tiny UI fix. The Save button stayed active while a request was in flight, so a double-click could create two contacts. Disable it until the request succeeds or fails.
+---
+test(orders): add an integration test for GET /orders with no orders. Expect HTTP 200 and an empty array. Test files only.

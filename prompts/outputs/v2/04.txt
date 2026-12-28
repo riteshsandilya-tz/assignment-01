@@ -1,0 +1,32 @@
+450 tokens
+
+
+## Title
+Fix: Disable Save button while request is in flight
+
+## Summary
+Updates the UI so the Save button is disabled while a request is in flight, preventing duplicate contact creation from double-clicks.
+
+## Changes
+- Disabled the Save button while a request is in flight until the request either succeeds or fails.
+
+## Why
+The Save button previously remained active while a request was in flight, which allowed a double-click to create two contacts.
+
+## Testing
+Test results were not provided.
+
+## Suggested Verification
+- Trigger a save action and verify the Save button is disabled while the request is in flight.
+- Double-click the Save button and confirm only one contact is created.
+- Verify the Save button is no longer disabled after the request succeeds.
+- Verify the Save button is no longer disabled after the request fails.
+
+
+Evaluation Observations 
+- Repetition: The Summary and Changes sections repeat similar information.
+- Unsupported Assurance: The output implies that duplicate contact creation is prevented without verification evidence.
+- Potential Risk: Disabling the Save button does not guarantee backend-level duplicate prevention.
+- Testing Coverage: Verification that only one API request is sent during rapid clicks is missing.
+- Edge Case: Button recovery after a network timeout or request cancellation is not explicitly covered.
+- Positive Observation: Both success and failure scenarios are included in the suggested verification.

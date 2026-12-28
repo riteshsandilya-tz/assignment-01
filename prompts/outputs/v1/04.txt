@@ -1,0 +1,8 @@
+**Title:** Disable Save button while contact request is in flight
+STATUS:PASS
+**What & Why**
+The Save button previously remained active while a request was in flight, meaning a quick double-click could send two requests and create duplicate contacts. This change disables the Save button upon submission and keeps it disabled until the request either succeeds or fails.
+
+**How to test**
+1. Trigger a contact save and quickly double-click the **Save** button (throttling your network in DevTools helps reproduce this easily).
+2. Confirm the button disables immediately, only one request is sent, and the button re-enables once the request finishes or errors out.
